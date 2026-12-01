@@ -37,10 +37,13 @@ public class BioskopWithScanner29 {
                 
                 zahwa.nextLine();
 
-                if (baris >= 1 && baris <= 4 && kolom >= 1 && kolom <= 2) {
-                    penonton[baris - 1][kolom - 1] = nama;
-                } else {
+                if (baris <1 || baris > 4 || kolom < 1 || kolom > 2) {
                     System.out.println("Nomor baris atau kolom tidak tersedia");
+                } else if (penonton[baris - 1][kolom -1] !=null) {
+                    System.out.println("Kursi yang dipilih sudah terisi penonton lain");
+                } else {
+                    penonton[baris - 1][kolom - 1] = nama;
+                    System.out.println("Berhasil menambahkan penonton");
                 }
 
                 System.out.println();
