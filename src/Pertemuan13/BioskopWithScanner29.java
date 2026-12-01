@@ -55,7 +55,7 @@ public class BioskopWithScanner29 {
                 for (int i = 0; i < penonton.length; i++) {
                     for (int j = 0; j < penonton[i].length; j++) {
                         if (penonton[i][j] == null) {
-                            System.out.print("[Kosong]\t");
+                            System.out.print("***\t");
                         } else {
                             System.out.print(penonton[i][j] + "\t");
                         }
