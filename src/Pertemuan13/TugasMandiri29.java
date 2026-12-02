@@ -45,8 +45,7 @@ public class TugasMandiri29 {
 
             double rataRata = total / 10.0;
 
-            System.out.println("Pertanyaan ke-" + (j + 1)
-                    + " = " + rataRata);
+            System.out.println("Pertanyaan ke-" + (j + 1)+ " = " + rataRata);
         }
 
         // D. Rata-rata keseluruhan
@@ -61,8 +60,7 @@ public class TugasMandiri29 {
         double rataKeseluruhan = totalSemua / 60.0;
 
         System.out.println("\n=== RATA-RATA KESELURUHAN ===");
-        System.out.println("Rata-rata seluruh nilai = "
-                + rataKeseluruhan);
+        System.out.println("Rata-rata seluruh nilai = " + rataKeseluruhan);
 
         zahwa.close();
     }
