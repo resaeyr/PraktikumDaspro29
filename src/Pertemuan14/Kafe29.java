@@ -1,6 +1,3 @@
-//jamKunjung = 14-16 diskon 20% minuman
-//status member (y/n), nm pelanggan, jam kunjung - pake scanner
-
 package Pertemuan14;
 
 import java.util.Scanner;
@@ -31,6 +28,13 @@ public class Kafe29 {
         System.out.println("==========================");
         System.out.println("Silahkan pilih menu yang Anda inginkan.");
 
+    }
+
+    public static int hitungTotalHarga29(int pilihanMenu, int banyakItem) {
+        int[] hargaItem = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargaTotal = hargaItem[pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
     }
     public static void main(String[] args) {
         Scanner zahwa = new Scanner(System.in);
