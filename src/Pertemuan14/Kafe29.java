@@ -57,5 +57,13 @@ public class Kafe29 {
         jamKunjung = zahwa.nextInt();
 
         Menu(namaPelanggan, member, jamKunjung);
+
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = zahwa.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin Anda pesan: ");
+        int banyakItem = zahwa.nextInt();
+
+        int totalBayar = hitungTotalHarga29(pilihanMenu, banyakItem);
+        System.out.println("Total harga untuk pesanan Anda: Rp " + totalBayar);
     }
 }
