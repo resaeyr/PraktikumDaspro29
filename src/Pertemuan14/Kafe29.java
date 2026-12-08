@@ -3,67 +3,90 @@ package Pertemuan14;
 import java.util.Scanner;
 
 public class Kafe29 {
-    public static void Menu(String namaPelanggan, char member, int jamKunjung) {
 
+    public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
-        if (member == 'Y' || member == 'y') {
+        if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
-
-        System.out.println("Anda berkunjung pada pukul " + jamKunjung + ":00.");
-
         if (jamKunjung >= 14 && jamKunjung <= 16) {
             System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
         }
 
         System.out.println("===== MENU RESTO KAFE =====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
-        System.out.println("2. Cappucino - Rp 20,000");
+        System.out.println("2. Cappuccino - Rp 20,000");
         System.out.println("3. Latte - Rp 22,000");
         System.out.println("4. Teh Tarik - Rp 12,000");
-        System.out.println("5. Roti bakar - Rp 10,000");
+        System.out.println("5. Roti Bakar - Rp 10,000");
         System.out.println("6. Mie Goreng - Rp 18,000");
-
-        System.out.println("==========================");
-        System.out.println("Silahkan pilih menu yang Anda inginkan.");
-
+        System.out.println("===========================");
+        System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
 
-    public static int hitungTotalHarga29(int pilihanMenu, int banyakItem) {
-        int[] hargaItem = {15000, 20000, 22000, 12000, 10000, 18000};
-
-        int hargaTotal = hargaItem[pilihanMenu - 1] * banyakItem;
+    public static int hitungTotalHargaNoAbsen(int pilihanMenu, int banyakItem) {
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
     }
+
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int persen = 0;
+
+        if (kodePromo.equals("DISKON50")) {
+            persen = 50;
+        } else if (kodePromo.equals("DISKON30")) {
+            persen = 30;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        if (isMember) {
+            persen += 10;
+        }
+
+        return total * persen / 100;
+    }
+
     public static void main(String[] args) {
-        Scanner zahwa = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        String namaPelanggan;
-        char member;
-        int jamKunjung;
-        
-        // nama pelanggan
-        System.out.print("Masukkan nama pelanggan: ");
-        namaPelanggan = zahwa.nextLine();
+        System.out.print("Nama pelanggan: ");
+        String nama = sc.nextLine();
+        System.out.print("Member? (y/n): ");
+        boolean isMember = sc.nextLine().equalsIgnoreCase("y");
+        System.out.print("Jam kunjung (0-23): ");
+        int jam = sc.nextInt();
 
-        // member
-        System.out.print("Apakah Anda member? (Y/N): ");
-        String memberInput = zahwa.next();
-        member = memberInput.charAt(0);
+        Menu(nama, isMember, jam);
 
-        // jam kunjung
-        System.out.print("Jam kunjung Anda adalah pukul: ");
-        jamKunjung = zahwa.nextInt();
+        int totalHarga = 0;
+        String lagi = "y";
+        while (lagi.equalsIgnoreCase("y")) {
+            System.out.print("Masukkan nomor menu (1-6): ");
+            int pilihanMenu = sc.nextInt();
 
-        Menu(namaPelanggan, member, jamKunjung);
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+            } else {
+                System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+                int banyakItem = sc.nextInt();
+                totalHarga += hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+            }
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = zahwa.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin Anda pesan: ");
-        int banyakItem = zahwa.nextInt();
+            System.out.print("Pesan menu lain? (y/t): ");
+            lagi = sc.next();
+        }
 
-        int totalBayar = hitungTotalHarga29(pilihanMenu, banyakItem);
-        System.out.println("Total harga untuk pesanan Anda: Rp " + totalBayar);
+        System.out.print("Kode promo: ");
+        String kodePromo = sc.next();
+        int diskon = hitungDiskon(totalHarga, kodePromo, isMember);
+
+        System.out.println("Total harga : Rp" + totalHarga);
+        System.out.println("Diskon      : Rp" + diskon);
+        System.out.println("Total bayar : Rp" + (totalHarga - diskon));
+
+        sc.close();
     }
 }
