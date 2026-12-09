@@ -6,9 +6,9 @@ public class RekapLaundry29 {
 
     static Scanner zahwa = new Scanner(System.in);
 
-    // Fungsi untuk menginputkan data berat cucian setiap layanan untuk setiap hari
+    // Menginputkan berat cucian setiap layanan untuk setiap hari
     static void inputDataCucian(int[][] data, String[] layanan, String[] hari) {
-        System.out.println("=== Input Berat Cucian (kg) ===");
+        System.out.println("\n=== Input Berat Cucian (kg) ===");
         for (int i = 0; i < layanan.length; i++) {
             for (int j = 0; j < hari.length; j++) {
                 System.out.print(layanan[i] + " - " + hari[j] + ": ");
@@ -17,24 +17,24 @@ public class RekapLaundry29 {
         }
     }
 
-    // Fungsi untuk menampilkan seluruh data dalam bentuk tabel
+    // Menampilkan seluruh data dalam bentuk tabel
     static void tampilTabel(String[] layanan, int[] hargaPerKg, String[] hari, int[][] data) {
         System.out.printf("%-15s %-12s", "Layanan", "Harga/kg");
         for (String h : hari) {
-            System.out.printf(" %-8s", h);
+            System.out.printf(" %-10s", h);
         }
         System.out.println();
 
         for (int i = 0; i < layanan.length; i++) {
             System.out.printf("%-15s Rp%-10d", layanan[i], hargaPerKg[i]);
             for (int j = 0; j < hari.length; j++) {
-                System.out.printf(" %-8d", data[i][j]);
+                System.out.printf(" %-10d", data[i][j]);
             }
             System.out.println();
         }
     }
 
-    // Fungsi mengembalikan total berat cucian satu layanan selama periode hari
+    // Mengembalikan total berat cucian satu layanan
     static int totalPerLayanan(int[][] data, int idxLayanan) {
         int total = 0;
         for (int j = 0; j < data[idxLayanan].length; j++) {
@@ -43,7 +43,7 @@ public class RekapLaundry29 {
         return total;
     }
 
-    // Fungsi menampilkan layanan dengan total berat cucian tertinggi
+    // Menampilkan layanan dengan total berat cucian tertinggi
     static void tampilLayananTertinggi(String[] layanan, int[][] data) {
         int idxMax = 0;
         int maxTotal = totalPerLayanan(data, 0);
@@ -59,7 +59,7 @@ public class RekapLaundry29 {
         System.out.println("Layanan berat tertinggi: " + layanan[idxMax] + " (" + maxTotal + " kg)");
     }
 
-    // Fungsi mengembalikan indeks hari dengan total berat cucian terbesar
+    // Mengembalikan indeks hari dengan total berat cucian terbesar
     static int hariTersibuk(int[][] data) {
         int jumlahHari = data[0].length;
         int idxHariMax = 0;
@@ -83,7 +83,7 @@ public class RekapLaundry29 {
         return idxHariMax;
     }
 
-    // Fungsi menghitung dan menampilkan pendapatan setiap layanan serta total pendapatan
+    // Menghitung dan menampilkan pendapatan setiap layanan serta total pendapatan
     static void tampilPendapatan(String[] layanan, int[] hargaPerKg, int[][] data) {
         int totalPendapatan = 0;
         System.out.println("\n=== Pendapatan per Layanan ===");
@@ -98,22 +98,33 @@ public class RekapLaundry29 {
     }
 
     public static void main(String[] args) {
-        String[] layanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-        int[] hargaPerKg = {6000, 8000, 5000, 12000};
-        String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
+        System.out.print("Masukkan jumlah layanan: ");
+        int jumlahLayanan = zahwa.nextInt();
 
-        // Data awal sesuai tabel (bisa diganti dengan memanggil inputDataCucian)
-        int[][] dataCucian = {
-            {12, 15, 10, 18, 20, 25},
-            {20, 18, 22, 15, 30, 35},
-            {8,  5,  10, 7,  6,  12},
-            {3,  6,  2,  5,  8,  10}
-        };
+        System.out.print("Masukkan jumlah hari: ");
+        int jumlahHari = zahwa.nextInt();
+        zahwa.nextLine();
 
-        // Jika ingin menginput ulang dari keyboard, aktifkan baris berikut:
-        // inputDataCucian(dataCucian, layanan, hari);
+        String[] layanan = new String[jumlahLayanan];
+        int[] hargaPerKg = new int[jumlahLayanan];
+        String[] hari = new String[jumlahHari];
+        int[][] dataCucian = new int[jumlahLayanan][jumlahHari];
 
-        System.out.println("=== Rekap Data Cucian ===");
+        for (int i = 0; i < jumlahLayanan; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + ": ");
+            layanan[i] = zahwa.nextLine();
+            System.out.print("Harga per kg untuk " + layanan[i] + ": ");
+            hargaPerKg[i] = zahwa.nextInt();
+            zahwa.nextLine();
+        }
+
+        for (int j = 0; j < jumlahHari; j++) {
+            hari[j] = "Hari ke-" + (j + 1);
+        }
+
+        inputDataCucian(dataCucian, layanan, hari);
+
+        System.out.println("\n=== Rekap Data Cucian ===");
         tampilTabel(layanan, hargaPerKg, hari, dataCucian);
 
         System.out.println("\n=== Total Berat per Layanan ===");
