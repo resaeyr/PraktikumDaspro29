@@ -2,8 +2,6 @@ package Pertemuan15;
 
 import java.util.Scanner;
 
-import javax.print.attribute.standard.MediaSize.NA;
-
 public class punyataufik {
 
     public static double hitungNA(double kuis, double uts, double uas, double rataTugas) {
